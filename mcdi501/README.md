@@ -1,8 +1,14 @@
-# MCDI501 · Proyecto del grupo (dentro del repo `mcdi-2026-grupo4`)
+# MCDI501 · Grupo 4
 
 Estadística Computacional para la Toma de Decisiones (UNAB, 2026-83).
 
-> Completar: integrantes, dataset elegido, variable objetivo y enlace al repositorio de GitHub.
+**Integrantes:** Daniela Baeza, Juan Pablo González, Elías Manríquez y Yestxander Rada Gutiérrez.
+
+## Sumativa 1: análisis exploratorio e inferencial
+
+- **Dataset:** [Predict Students' Dropout and Academic Success (UCI)](https://doi.org/10.24432/C5MC89). La copia del grupo está en [`data/raw/data.csv`](data/raw/data.csv), un CSV separado por punto y coma.
+- **Objetivo:** explorar qué características académicas, demográficas y financieras se asocian con la deserción estudiantil. Para la comparación principal, el objetivo es distinguir `Dropout` (desertó) de `Graduate` (se graduó); `Enrolled` (aún matriculado) no integra esa comparación. Las asociaciones no implican causalidad.
+- **Notebook:** la ruta de entrega prevista es `S1/sumativa1.ipynb`. Mientras se integra esa versión, el [notebook de la Formativa 1](F1/F1_Analisis_Descriptivo_Inferencial_Estudiantes.ipynb) es la referencia de partida, no la entrega final.
 
 | Carpeta | Evaluación | Entregables (nombres que esperan las pruebas) |
 | --- | --- | --- |
@@ -12,13 +18,29 @@ Estadística Computacional para la Toma de Decisiones (UNAB, 2026-83).
 | `S2/` | Sumativa 2 — Validación, simulación y remuestreo (20 %) | `sumativa2.ipynb`, `informe-sumativa2.pdf` (máx. 7 págs.), `resultados_validados.{md,csv,json}` |
 | `S3/` | Sumativa 3 — Modelamiento predictivo integrado (60 %) | `notebook_maestro.ipynb`, `informe-sumativa3.pdf` (máx. 10 págs.), `presentacion.{md,pdf,pptx}` |
 
-## Entorno
+## Cómo reproducir el análisis
 
-MCDI501 tiene su propio entorno, separado del de MCDI500 (otras librerías). Desde `mcdi501/`:
+Desde la raíz del repositorio, entra en `mcdi501/`. Usa Python 3.13 y un entorno separado del de MCDI500. Las versiones de `requirements.txt` son una base comprobada con el notebook de la Formativa 1 en Linux (Python 3.13.5); verifica el notebook final de la Sumativa 1 antes de entregar.
 
-    py -3.13 -m venv .venv            # macOS/Linux: python3.13 -m venv .venv
-    .venv\Scripts\activate           # macOS/Linux: source .venv/bin/activate
-    python -m pip install -r requirements.txt
-    nbstripout --install              # el docente versiona los notebooks sin salidas
+**Windows (PowerShell):**
 
-`requirements.txt` lista las librerías del curso sin fijar versión; al empezar la Formativa 1, fijarlas con `pip freeze` para que el entorno sea reproducible. Los datos van en `data/raw/` y no se versionan. La copia de cada notebook que se sube a Canvas va ejecutada.
+```powershell
+cd mcdi501
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+**macOS/Linux:**
+
+```bash
+cd mcdi501
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m jupyterlab
+```
+
+1. Abre `S1/sumativa1.ipynb` cuando esté integrado. Si Jupyter pide un kernel antiguo, selecciona el **Python 3 (ipykernel)** del entorno `.venv` que abrió JupyterLab. Ejecuta **Restart Kernel and Run All Cells**.
+2. Comprueba que no haya errores y que las cifras del informe coincidan con las salidas del notebook. Si solo estás verificando la base actual, abre el notebook enlazado en `F1/`.
+3. Con el entorno virtual de la ejecución final activado, ejecuta `python -m pip freeze > requirements.txt` desde `mcdi501/` y revisa el diff. No uses el entorno global ni el de MCDI500.
+4. Adjunta en Canvas la copia final del `.ipynb` con las celdas ejecutadas, además del informe. El enlace a GitHub no reemplaza el adjunto.
