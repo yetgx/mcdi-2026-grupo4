@@ -8,7 +8,7 @@ Estadística Computacional para la Toma de Decisiones (UNAB, 2026-83).
 
 - **Dataset:** [Predict Students' Dropout and Academic Success (UCI)](https://doi.org/10.24432/C5MC89). La copia del grupo está en [`data/raw/data.csv`](data/raw/data.csv), un CSV separado por punto y coma.
 - **Objetivo:** explorar qué características académicas, demográficas y financieras se asocian con la deserción estudiantil. Para la comparación principal, el objetivo es distinguir `Dropout` (desertó) de `Graduate` (se graduó); `Enrolled` (aún matriculado) no integra esa comparación. Las asociaciones no implican causalidad.
-- **Notebook:** la ruta de entrega prevista es `S1/sumativa1.ipynb`. Mientras se integra esa versión, el [notebook de la Formativa 1](F1/F1_Analisis_Descriptivo_Inferencial_Estudiantes.ipynb) es la referencia de partida, no la entrega final.
+- **Entrega:** [`S1/sumativa1.ipynb`](S1/sumativa1.ipynb) (ejecutado con Python 3.13, semilla 42) e [`S1/informe-sumativa1.pdf`](S1/informe-sumativa1.pdf) (7 págs.; fuente editable en `.docx`). Parte del [notebook de la Formativa 1](F1/F1_Analisis_Descriptivo_Inferencial_Estudiantes.ipynb), con próximos pasos y referencias APA 7 añadidos.
 
 | Carpeta | Evaluación | Entregables (nombres que esperan las pruebas) |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Estadística Computacional para la Toma de Decisiones (UNAB, 2026-83).
 
 ## Cómo reproducir el análisis
 
-Desde la raíz del repositorio, entra en `mcdi501/`. Usa Python 3.13 y un entorno separado del de MCDI500. Las versiones de `requirements.txt` son una base comprobada con el notebook de la Formativa 1 en Linux (Python 3.13.5); verifica el notebook final de la Sumativa 1 antes de entregar.
+Desde la raíz del repositorio, entra en `mcdi501/`. Usa Python 3.13 y un entorno separado del de MCDI500. Las versiones de `requirements.txt` se comprobaron con el notebook de la Formativa 1 en Linux (Python 3.13.5); el de la Sumativa 1 se ejecutó además con Python 3.13.13 en Windows, con las mismas salidas.
 
 **Windows (PowerShell):**
 
@@ -40,7 +40,7 @@ python3.13 -m venv .venv
 .venv/bin/python -m jupyterlab
 ```
 
-1. Abre `S1/sumativa1.ipynb` cuando esté integrado. Si Jupyter pide un kernel antiguo, selecciona el **Python 3 (ipykernel)** del entorno `.venv` que abrió JupyterLab. Ejecuta **Restart Kernel and Run All Cells**.
+1. Abre `S1/sumativa1.ipynb`. Si Jupyter pide un kernel antiguo, selecciona el **Python 3 (ipykernel)** del entorno `.venv` que abrió JupyterLab. Ejecuta **Restart Kernel and Run All Cells**.
 2. Comprueba que no haya errores y que las cifras del informe coincidan con las salidas del notebook. Si solo estás verificando la base actual, abre el notebook enlazado en `F1/`.
 3. Con el entorno virtual de la ejecución final activado, ejecuta `python -m pip freeze > requirements.txt` desde `mcdi501/` y revisa el diff. No uses el entorno global ni el de MCDI500.
 4. Adjunta en Canvas la copia final del `.ipynb` con las celdas ejecutadas, además del informe. El enlace a GitHub no reemplaza el adjunto.
