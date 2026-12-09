@@ -10,7 +10,7 @@
     ],
     "riesgo_relativo": 3.0667998565647254,
     "chi_yates": 706.9551387254555,
-    "probabilidad_simulada_ge200": 0.3595,
+    "probabilidad_simulada_ge200": 0.3596,
     "simulacion_500_rango_central_95": [
       174,
       217
@@ -56,14 +56,14 @@
     },
     {
       "seccion": "3",
-      "referencia": "Inscritas 1er sem vs. Inscritas 2do sem (0,941), Aprobadas 1er sem vs. Aprobadas 2do sem (0,916) y Nota 1er sem vs. Nota 2do sem (0,846).",
-      "evidencia": "Los tres IC bootstrap indicaron correlaciones altas y positivas. Las notas presentaron el intervalo más ancho, de 0,828 a 0,864.",
-      "decision_s3": "Evaluar la redundancia entre indicadores. Para una alerta al cierre del primer semestre, usar solo mediciones disponibles hasta esa fecha."
+      "referencia": "Inscritas 1er sem vs. Inscritas 2do sem (0,941), Aprobadas 1er sem vs. Aprobadas 2do sem (0,916) y Nota 1er sem vs. Nota 2do sem (0,846); también nota de admisión con nota del 1.er semestre (0,098) y con edad (−0,036).",
+      "evidencia": "Las tres correlaciones entre semestres fueron robustas (IC entre 0,828 y 0,949; el de las notas, el más ancho). La de admisión con la nota del 1.er semestre fue robusta pero débil ([0,061; 0,135]). La de admisión con la edad fue inestable: su IC [−0,075; 0,004] incluye el cero.",
+      "decision_s3": "Evaluar la redundancia entre indicadores semestrales y no esperar relación lineal entre admisión y edad. Para una alerta al cierre del primer semestre, usar solo mediciones disponibles hasta esa fecha."
     },
     {
       "seccion": "4 y 5.2",
       "referencia": "Las tasas de abandono según el estado de pago sustentan el escenario de 500 estudiantes.",
-      "evidencia": "Se simularon 195,64 abandonos en promedio frente a 195,73 esperados. El 35,95 % de los grupos alcanzó 200 abandonos o más. La probabilidad teórica pasó de 25,11 % con mora baja a 48,93 % con mora alta.",
+      "evidencia": "Se simularon 195,64 abandonos en promedio frente a 195,73 esperados. El 35,96 % de los grupos alcanzó 200 abandonos o más. La probabilidad teórica pasó de 25,11 % con mora baja a 48,93 % con mora alta.",
       "decision_s3": "La probabilidad de alcanzar el umbral es sensible a la proporción de estudiantes en mora. Explicitar ese supuesto al planificar recursos."
     },
     {
