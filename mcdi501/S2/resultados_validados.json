@@ -1,0 +1,76 @@
+{
+  "metricas": {
+    "cohorte": 3630,
+    "desertores": 1421,
+    "graduados": 2209,
+    "diferencia_admision_puntos": -3.8330666338748216,
+    "ic_welch_95": [
+      -4.81469344837844,
+      -2.851439819371203
+    ],
+    "riesgo_relativo": 3.0667998565647254,
+    "chi_yates": 706.9551387254555,
+    "probabilidad_simulada_ge200": 0.3595,
+    "simulacion_500_rango_central_95": [
+      174,
+      217
+    ],
+    "semilla": 42
+  },
+  "resultados": [
+    {
+      "seccion": "1.1 y 5.1",
+      "referencia": "Edad media al ingreso de 23,461 años.",
+      "evidencia": "Los IC clásico, percentil y BCa fueron similares. Al retirar al estudiante de 70 años, la media bajó 0,013 años. Al recortar el 5 % de cada extremo, quedó en 22,427 años.",
+      "decision_s3": "La media es estable al retirar un caso individual, aunque las edades altas en conjunto la elevan. Conservar las edades válidas y reportar también la mediana de 20 años."
+    },
+    {
+      "seccion": "1.1",
+      "referencia": "Nota media del primer semestre de 10,535 puntos.",
+      "evidencia": "Los tres IC fueron similares, con límites cercanos a 10,37 y 10,70 puntos.",
+      "decision_s3": "Conservar los ceros reales y usar la nota en alertas emitidas después del cierre del semestre."
+    },
+    {
+      "seccion": "1.1",
+      "referencia": "Deserción del 39,15 % entre estudiantes con desenlace conocido.",
+      "evidencia": "Los tres IC fueron similares, con límites entre 37,5 % y 40,8 %, aproximadamente.",
+      "decision_s3": "La estimación es estable frente al método. Documentar la exclusión de `Enrolled` al definir la población objetivo."
+    },
+    {
+      "seccion": "1.2",
+      "referencia": "La proporción de abandono en estudiantes en mora fue 3,07 veces la del grupo al día.",
+      "evidencia": "El IC BCa fue de 2,897 a 3,249, muy próximo al IC percentil.",
+      "decision_s3": "La asociación se mantiene. Como 964 de los 1.421 desertores estaban al día, combinar el estado de pago con otras señales disponibles al emitir la alerta."
+    },
+    {
+      "seccion": "2.1",
+      "referencia": "Los desertores ingresaron con 3,83 puntos menos que los graduados, en promedio.",
+      "evidencia": "Welch y la prueba bilateral de permutación coincidieron. Ninguna de las 10.000 permutaciones alcanzó la magnitud observada. IC de Welch [−4,81; −2,85] puntos. El efecto fue pequeño (*d* = −0,264).",
+      "decision_s3": "Considerar la nota de admisión junto con otras variables disponibles al ingreso."
+    },
+    {
+      "seccion": "2.2",
+      "referencia": "Estado de pago y deserción asociados: χ² de Yates = 706,96.",
+      "evidencia": "Ninguna de las 10.000 reasignaciones con márgenes fijos fue tan extrema como la observada (p bilateral de permutación ≈ 0,00010).",
+      "decision_s3": "La evidencia respalda una asociación en la cohorte observada. No equivale a un efecto causal; verificar el momento en que se registra el estado de pago antes de usarlo en un modelo."
+    },
+    {
+      "seccion": "3",
+      "referencia": "Inscritas 1er sem vs. Inscritas 2do sem (0,941), Aprobadas 1er sem vs. Aprobadas 2do sem (0,916) y Nota 1er sem vs. Nota 2do sem (0,846).",
+      "evidencia": "Los tres IC bootstrap indicaron correlaciones altas y positivas. Las notas presentaron el intervalo más ancho, de 0,828 a 0,864.",
+      "decision_s3": "Evaluar la redundancia entre indicadores. Para una alerta al cierre del primer semestre, usar solo mediciones disponibles hasta esa fecha."
+    },
+    {
+      "seccion": "4 y 5.2",
+      "referencia": "Las tasas de abandono según el estado de pago sustentan el escenario de 500 estudiantes.",
+      "evidencia": "Se simularon 195,64 abandonos en promedio frente a 195,73 esperados. El 35,95 % de los grupos alcanzó 200 abandonos o más. La probabilidad teórica pasó de 25,11 % con mora baja a 48,93 % con mora alta.",
+      "decision_s3": "La probabilidad de alcanzar el umbral es sensible a la proporción de estudiantes en mora. Explicitar ese supuesto al planificar recursos."
+    },
+    {
+      "seccion": "5.3",
+      "referencia": "29 graduados en mora en la cohorte resuelta.",
+      "evidencia": "Con 19, 29 y 40 graduados en mora, χ² de Yates de 740,83; 706,96; 671,48.",
+      "decision_s3": "La magnitud varía, pero la señal de asociación se mantiene en los escenarios."
+    }
+  ]
+}
