@@ -11,10 +11,17 @@
     "riesgo_relativo": 3.0667998565647254,
     "chi_yates": 706.9551387254555,
     "probabilidad_simulada_ge200": 0.3596,
+    "probabilidad_simulada_ge200_con_incertidumbre_tasas": 0.369,
     "simulacion_500_rango_central_95": [
       174,
       217
     ],
+    "simulacion_500_rango_central_95_con_incertidumbre_tasas": [
+      173,
+      219
+    ],
+    "r_nota_semestres_sin_ceros": 0.699,
+    "r_admision_nota1_sin_ceros": 0.328,
     "semilla": 42
   },
   "resultados": [
@@ -57,13 +64,13 @@
     {
       "seccion": "3",
       "referencia": "Inscritas 1er sem vs. Inscritas 2do sem (0,941), Aprobadas 1er sem vs. Aprobadas 2do sem (0,916) y Nota 1er sem vs. Nota 2do sem (0,846); también nota de admisión con nota del 1.er semestre (0,098) y con edad (−0,036).",
-      "evidencia": "Las tres correlaciones entre semestres fueron robustas (IC entre 0,828 y 0,949; el de las notas, el más ancho). La de admisión con la nota del 1.er semestre fue robusta pero débil ([0,061; 0,135]). La de admisión con la edad fue inestable: su IC [−0,075; 0,004] incluye el cero.",
-      "decision_s3": "Evaluar la redundancia entre indicadores semestrales y no esperar relación lineal entre admisión y edad. Para una alerta al cierre del primer semestre, usar solo mediciones disponibles hasta esa fecha."
+      "evidencia": "Las tres correlaciones entre semestres fueron robustas (IC entre 0,828 y 0,949; el de las notas, el más ancho). La de admisión con la nota del 1.er semestre fue robusta pero débil ([0,061; 0,135]). La de admisión con la edad fue inestable: su IC [−0,075; 0,004] incluye el cero. Sin los ceros académicos, la correlación entre notas de ambos semestres baja a 0,699 y la de admisión con la nota del 1.er semestre sube a 0,328 (IC [0,292; 0,362]).",
+      "decision_s3": "Evaluar la redundancia entre indicadores semestrales y no esperar relación lineal entre admisión y edad. Para una alerta al cierre del primer semestre, usar solo mediciones disponibles hasta esa fecha. Representar la nota 0 (sin unidades aprobadas) con un indicador propio, porque domina las correlaciones de Pearson."
     },
     {
       "seccion": "4 y 5.2",
       "referencia": "Las tasas de abandono según el estado de pago sustentan el escenario de 500 estudiantes.",
-      "evidencia": "Se simularon 195,64 abandonos en promedio frente a 195,73 esperados. El 35,96 % de los grupos alcanzó 200 abandonos o más. La probabilidad teórica pasó de 25,11 % con mora baja a 48,93 % con mora alta.",
+      "evidencia": "Se simularon 195,64 abandonos en promedio frente a 195,73 esperados. El 35,96 % de los grupos alcanzó 200 abandonos o más. Al propagar la incertidumbre de las tasas de S1, la probabilidad fue de 36,90 % (rango [173; 219]). La probabilidad teórica pasó de 25,11 % con mora baja a 48,93 % con mora alta.",
       "decision_s3": "La probabilidad de alcanzar el umbral es sensible a la proporción de estudiantes en mora. Explicitar ese supuesto al planificar recursos."
     },
     {
