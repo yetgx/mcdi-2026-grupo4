@@ -4,7 +4,7 @@
 
 **Duración objetivo: 9:35** (la rúbrica pide 10 minutos). Con el ritmo de lectura de cada voz, el total estimado es **8:56** (8:18 si se lee más rápido, 9:41 si se lee más lento), incluyendo unos 15 s de portada, transiciones y cierre en pantalla.
 
-El guion sigue las cifras y el orden del notebook `mcdi501/S3/sumativa3_op1.ipynb` (PR #105). Si el notebook cambia antes de la entrega, hay que revisar la tabla «Cifras del guion y su fuente».
+El guion sigue las cifras y el orden del notebook `mcdi501/S3/sumativa3_op1.ipynb` (PR #105, con las secciones 4.4 y 4.5 del PR #107). Si el notebook cambia antes de la entrega, hay que revisar la tabla «Cifras del guion y su fuente».
 
 ## Qué pide la rúbrica y dónde se cubre
 
@@ -114,18 +114,18 @@ El guion sigue las cifras y el orden del notebook `mcdi501/S3/sumativa3_op1.ipyn
 
 - Tabla corta: eliminación (2.064 estudiantes · AUC 0,903 · 356 detectados) frente a media, mediana y regresión (2.541 · 0,903 · 357).
 - FIGURA 4 · cobertura según capacidad de atención (celda 29); resaltar la línea de 200 contactos y el 83,6 %.
-- Tabla de tres filas: M3 con 357 detectados · sin mora ni deuda con 340 · las cuatro señales más mora con 352.
+- Tabla de tres filas en la reserva: M3 con AUC 0,903 y 357 detectados · sin mora ni deuda con 0,885 y 340 · alerta académica con 0,911 y 354.
 - Cierre: tres conclusiones en una línea cada una + «Gracias».
 
 **TEXTO**
 
-> Ahora, ¿importa cómo imputamos? Ajustamos M3 con los tres conjuntos de la rúbrica y lo evaluamos sobre la misma prueba. Con eliminación quedan 2.064 estudiantes en vez de 2.541, la exactitud baja de 0,862 a 0,860 y se pierde una detección: 356 en vez de 357. El AUC se mantiene en 0,903. Con media o con regresión, los resultados son idénticos, y hay una razón: M3 no usa edad ni admisión, así que lo imputado no entra al modelo. Eso no prueba que los imputadores sean equivalentes. Recomendamos conservar las filas con la regresión académica si otros modelos las necesitan.
+> Ahora, ¿importa cómo imputamos? Ajustamos M3 con los tres conjuntos de la rúbrica y lo evaluamos sobre la misma prueba. Con eliminación quedan 2.064 estudiantes en vez de 2.541, la exactitud baja de 0,862 a 0,860 y se pierde una detección: 356 en vez de 357. El AUC se mantiene en 0,903. Con media o con regresión, los resultados son idénticos, y hay una razón: M3 no usa edad ni admisión, así que lo imputado no entra al modelo. Eso no prueba que los imputadores sean equivalentes, así que repetimos la comparación con la alerta académica, que sí usa la edad: con media o con regresión detecta 354 casos, con eliminación 351, y las conclusiones no cambian. Recomendamos la regresión académica, que conserva todas las filas.
 
-> Segundo, la capacidad de atención. Supusimos 200 entrevistas por cada 500 estudiantes; es un supuesto de planificación, no un dato de la universidad. En la Sumativa 2, el 35,96 por ciento de los grupos simulados de 500 llegó a 200 abandonos. Con ese cupo, ordenando por puntaje, M3 cubriría el 83,6 por ciento de los abandonos; M1, el 64,6.
+> Segundo, la capacidad de atención. Supusimos 200 entrevistas por cada 500 estudiantes; es un supuesto de planificación, no un dato de la universidad. Con ese cupo, ordenando por puntaje, M3 cubriría el 83,6 por ciento de los abandonos; M1, el 64,6.
 
 > *[PAUSA 7 s · figura 4; señalar la línea de 200 contactos]*
 
-> Tercero, la temporalidad. La mora puede registrarse tarde. Sin mora ni deuda, el AUC baja de 0,903 a 0,885 y la sensibilidad, de 83,8 a 79,8 por ciento: se pierden 17 detecciones. Agregar solo la mora a las otras cuatro señales recupera 12. Y dos alternativas sin datos financieros, una con aprobadas, inscritas y edad, y otra que suma beca, detectan 354 y 355. Son exploratorias, porque reutilizan la misma reserva.
+> Tercero, la temporalidad. La mora puede registrarse tarde. Sin mora ni deuda, el AUC baja de 0,903 a 0,885 y la sensibilidad, de 83,8 a 79,8 por ciento, y un bootstrap pareado confirma que es peor que M3. En cambio, la alerta académica, con aprobadas, inscritas y edad, detecta 354 casos con 74 falsas alertas y no se distingue de M3: la diferencia de AUC va de menos 0,009 a 0,025. Con 200 contactos cubre el 83,3 por ciento de los abandonos.
 
 > En síntesis: la Sumativa 1 y la 2 mostraron que la mora importa, pero no basta. La Sumativa 3 la combinó con aprobadas y beca y detectó 357 de 426 abandonos. Pero el modelo solo sirve al cierre del semestre si las fechas de matrícula, pago y beca están confirmadas; si no, la alternativa académica es la opción. Recomendamos ordenar por puntaje, ofrecer una vía voluntaria a quienes quedan fuera y que cada alerta inicie una conversación de apoyo. Excluimos a los matriculados, y no podemos estimar cuántos abandonos evitaría una tutoría. Gracias.
 
@@ -160,10 +160,12 @@ Todo número que se dice sale del notebook `mcdi501/S3/sumativa3_op1.ipynb` (sec
 | 29 graduados en mora | 29 | Sección 1.1 |
 | Eliminación: 2.064; exactitud 0,860; 356 detectados; AUC 0,903 | 2.064; 0,860; TP 356; 0,903 | Sección 3.1 |
 | Coeficiente de mora 3,64 → 3,77 | 3,635 → 3,767 | Sección 3.1 |
-| 200 contactos por 500; 35,96 % (S2) | supuesto de planificación; 35,960 % | Sección 3.2 |
+| 200 contactos por 500 | supuesto de planificación | Sección 3.2 |
 | Cobertura con cupo fijo: M3 83,6 %; M1 64,6 % | 0,836; 0,646 | Sección 3.2 |
-| Sin mora ni deuda: AUC 0,885; sensibilidad 83,8 → 79,8; −17; +12 | 0,885; 0,838 → 0,798; 357 → 340 → 352 | Sección 4.2 |
-| Alternativas sin finanzas: 354 y 355 | BIC (aprobadas, inscritas, edad) 354; AIC con beca 355 | Sección 4.3 |
+| Sin mora ni deuda: AUC 0,885; sensibilidad 83,8 → 79,8; peor que M3 | 0,885; 0,838 → 0,798; ΔAUC [−0,029; −0,006]; ΔRecall [−0,066; −0,014] | Secciones 4.2 y 4.4 |
+| Alerta académica: AUC 0,911; 354 detectados; 74 falsas alertas; no se distingue de M3 | 0,911; TP 354; FP 74; ΔAUC [−0,009; 0,025]; ΔRecall [−0,037; 0,023] | Sección 4.4 |
+| Alerta académica con 200 contactos: 83,3 % | 0,833 (M3: 0,836) | Sección 4.4 |
+| Imputación en la alerta académica: 354 con media o regresión, 351 con eliminación | TP 354 · 354 · 351 | Sección 4.5 |
 
 ## Lo que no se debe afirmar
 
@@ -172,13 +174,13 @@ Todo número que se dice sale del notebook `mcdi501/S3/sumativa3_op1.ipynb` (sec
 - Que los faltantes son reales: son simulados al azar (MCAR) para comparar estrategias, porque el conjunto original no tiene ninguno.
 - Que los imputadores son equivalentes: M3 no usa edad ni admisión, y por eso su resultado no cambia entre media, mediana y regresión.
 - Que M3 puede usarse hoy al cierre del semestre: depende de que las fechas de matrícula, pago y beca estén confirmadas.
-- Que las alternativas sin mora están validadas: son exploratorias y reutilizan la misma reserva de prueba.
+- Que la alerta académica es mejor que M3 o que reemplaza a M3: no se distingue de él. Se validó con pliegues internos y bootstrap pareado, pero comparte la misma reserva de prueba y falta comprobarla con registros del momento de la alerta.
 - Que 200 entrevistas por 500 estudiantes es un dato de la universidad: es un supuesto de planificación.
 - Que el RR de mora de S2 (3,07) y el OR de S3 (37,9) son lo mismo: miden cosas distintas y el OR está ajustado por aprobadas y beca.
 
 ## Antes de grabar
 
-- [ ] Confirmar que el notebook de la S3 quedó aprobado por el grupo (en el PR #105 la revisión del grupo, el informe y la presentación seguían pendientes) y que las cifras de la tabla siguen siendo las suyas.
+- [ ] Confirmar que las cifras de la tabla siguen siendo las del notebook (#105 y #107 ya están en `main`; falta el informe y las observaciones del grupo: M3 como terna de menor AIC, parámetros inestables del bootstrap y referencias de los métodos).
 - [ ] Contrastar la rúbrica con el enunciado de Canvas (en `criterios.yaml` es provisional) y la fecha de entrega.
 - [ ] Revisar la retroalimentación del docente a la F2 y a la S2 y, si corresponde, decir en el video qué cambió (observación → cambio).
 - [ ] Exportar las cuatro figuras del notebook ejecutado (celdas 12, 20, 25 y 29) y armar la línea de tiempo de la parte 1.
